@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aksara Jawa Studio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Aksara Jawa Studio</h1>
+      <p class="sub">Type Javanese in Latin letters and get Javanese script, with every rule explained.</p>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <div class="modes" role="tablist">
+          <button id="mode-jawa" class="active" role="tab">Latin → Aksara</button>
+          <button id="mode-latin" role="tab">Aksara → Latin</button>
+        </div>
+        <label class="opt" id="opt-spaces-wrap"><input type="checkbox" id="opt-spaces" /> Keep spaces between words</label>
+        <label class="opt" id="opt-taling-wrap"><input type="checkbox" id="opt-taling" /> Plain "e" is é (taling)</label>
+      </div>
+
+      <section class="panes">
+        <div class="pane">
+          <label for="input" id="input-label">Latin</label>
+          <textarea id="input" rows="5" spellcheck="false">sugeng enjing, kanca. aku tresna basa jawa.</textarea>
+          <div id="keyboard" class="keyboard" hidden></div>
+        </div>
+        <div class="pane">
+          <div class="out-head">
+            <span id="output-label">Aksara Jawa</span>
+            <button id="copy">Copy</button>
+          </div>
+          <div id="output" class="output" lang="jv-Java"></div>
+          <ul id="warnings" class="warnings"></ul>
+        </div>
+      </section>
+
+      <section id="explain-wrap">
+        <h2>How it was written</h2>
+        <table id="explain">
+          <thead>
+            <tr><th>Latin</th><th>Aksara</th><th>Rules</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      Needs a font with Javanese script, such as Noto Sans Javanese (Linux, Android) or Javanese Text (Windows).
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
