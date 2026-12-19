@@ -1,0 +1,27 @@
+{
+  "name": "aksara-jawa-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Javanese script (Aksara Jawa) studio: a rule-based Latin <-> Javanese transliteration engine, a CLI and a browser typing tool.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "apps/cli",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w packages/core && npm run build -w apps/cli",
+    "test": "npm run build && node --test \"packages/core/dist/test/*.test.js\"",
+    "demo": "npm run build && node apps/cli/dist/index.js \"aku tresna basa jawa. sugeng enjing, kanca.\" --explain",
+    "web": "npm run build -w packages/core && npm run dev -w apps/web",
+    "web:build": "npm run build -w packages/core && npm run build -w apps/web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
